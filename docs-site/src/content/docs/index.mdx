@@ -1,0 +1,69 @@
+---
+title: Mixed-Precision SPICE
+description: Mixed-precision SPICE modernization, composing MTL5 linear algebra with Universal number systems
+template: splash
+hero:
+  tagline: "Explore SPICE circuit-simulation solvers under custom arithmetic: half precision, posits, and more."
+  actions:
+    - text: Get Started
+      link: /mp-spice/getting-started/installation/
+      icon: right-arrow
+      variant: primary
+    - text: View on GitHub
+      link: https://github.com/stillwater-sc/mp-spice
+      icon: external
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## The Integration Layer
+
+mp-spice composes two header-only libraries:
+[MTL5](https://stillwater-sc.github.io/mtl5/) for linear algebra and
+[Universal](https://stillwater-sc.github.io/universal/) for parameterized number
+systems. It uses them to explore SPICE circuit-simulation solvers under custom
+arithmetic (half precision, posits, ...).
+
+MTL5 deliberately has **no dependency on Universal**: it is the general
+linear-algebra layer. mp-spice is the integration layer where MTL5's algorithms
+meet Universal's number types.
+
+## First Milestone: Native KLU Across Precisions
+
+[KLU](https://dl.acm.org/doi/10.1145/1824801.1824814) is the sparse direct
+solver of choice for circuit-simulation (Modified Nodal Analysis) matrices.
+MTL5 provides a native, value-type-generic KLU
+(`sparse::factorization::native_klu`). mp-spice drives it on real circuit
+matrices from the [SuiteSparse Matrix Collection](https://sparse.tamu.edu/) and
+compares accuracy across:
+
+| Type | Notes |
+|------|-------|
+| `double` | reference |
+| `float` | single precision |
+| `cfloat<16,5>` | IEEE-like half (Universal) |
+| `posit<16,2>` | 16-bit posit (Universal) |
+
+<CardGrid>
+  <Card title="MTL5 + Universal" icon="puzzle">
+    All MTL5 and Universal coupling lives in mp-spice, so MTL5 stays free of any Universal dependency.
+  </Card>
+  <Card title="Native KLU" icon="setting">
+    MTL5's value-type-generic KLU solves circuit matrices in any arithmetic type, from `double` down to 16-bit posits.
+  </Card>
+  <Card title="Iterative Refinement" icon="rocket">
+    Factor once in low precision, refine with a double-precision residual, and reuse the low-precision factorization.
+  </Card>
+  <Card title="The Quire" icon="approve-check">
+    An exact fused dot product in the factorization's inner-product accumulation, using Universal's posit quire.
+  </Card>
+</CardGrid>
+
+## Documentation
+
+- [Installation](/mp-spice/getting-started/installation/) and
+  [Quick Start](/mp-spice/getting-started/quick-start/): build, run the KLU
+  demo, and call the study building blocks.
+- [Mixed-Precision Native-KLU Study](/mp-spice/studies/mixed-precision-klu/):
+  precision, iterative refinement, and the quire on a real circuit matrix.
+- [Milestones](/mp-spice/roadmap/milestones/): milestones and known integration work.

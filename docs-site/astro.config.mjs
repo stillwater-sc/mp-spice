@@ -1,29 +1,28 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
   site: 'https://stillwater-sc.github.io',
   base: '/mp-spice',
+  markdown: {
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeKatex],
+  },
   integrations: [
     starlight({
-      title: 'mp-spice -- Mixed-Precision SPICE Modernization',
-      description:
-        'SPICE circuit-simulation solvers under custom arithmetic, composing MTL5 and Universal',
+      title: 'Mixed-Precision SPICE',
+      description: 'Mixed-precision SPICE modernization: MTL5 linear algebra + Universal number systems',
+      customCss: [
+        'katex/dist/katex.min.css',
+      ],
       social: [
-        {
-          icon: 'github',
-          label: 'GitHub',
-          href: 'https://github.com/stillwater-sc/mp-spice',
-        },
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/stillwater-sc/mp-spice' },
       ],
       editLink: {
-        // Turns the edit link on. Every page sets its own editUrl (from
-        // sync-content.mjs, or in a docs/site/*.mdx frontmatter), because
-        // this base would be joined with the generated src/content/docs/ path.
-        baseUrl:
-          'https://github.com/stillwater-sc/mp-spice/edit/main/docs/',
+        baseUrl: 'https://github.com/stillwater-sc/mp-spice/edit/main/docs-site/',
       },
-      customCss: ['./src/styles/custom.css'],
       sidebar: [
         {
           label: 'Getting Started',
@@ -31,24 +30,18 @@ export default defineConfig({
         },
         {
           label: 'Studies',
-          items: [{ slug: 'studies/mixed-precision-klu' }],
+          autogenerate: { directory: 'studies' },
         },
-        { slug: 'roadmap' },
+        {
+          label: 'Roadmap',
+          autogenerate: { directory: 'roadmap' },
+        },
         {
           label: 'Related',
           items: [
-            {
-              label: 'MTL5 documentation',
-              link: 'https://stillwater-sc.github.io/mtl5/',
-            },
-            {
-              label: 'Universal documentation',
-              link: 'https://stillwater-sc.github.io/universal/',
-            },
-            {
-              label: 'mp-numerics documentation',
-              link: 'https://stillwater-sc.github.io/mp-numerics/',
-            },
+            { label: 'MTL5', link: 'https://stillwater-sc.github.io/mtl5/' },
+            { label: 'Universal', link: 'https://stillwater-sc.github.io/universal/' },
+            { label: 'mp-numerics', link: 'https://stillwater-sc.github.io/mp-numerics/' },
           ],
         },
       ],
