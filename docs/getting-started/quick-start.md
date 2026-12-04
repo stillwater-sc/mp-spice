@@ -1,7 +1,4 @@
----
-title: Quick Start
-description: Run the native-KLU mixed-precision demo and the precision studies, and call the study building blocks from C++
----
+# Quick Start
 
 This guide runs the KLU demo on a circuit matrix, reproduces the studies, and
 shows the composition-layer API they are built from.
@@ -45,7 +42,7 @@ mixed-precision result. Per-type failures are reported, not fatal.
 
 ## Run the studies
 
-The [mixed-precision native-KLU study](/mp-spice/studies/mixed-precision-klu/)
+The [mixed-precision native-KLU study](../mixed-precision-klu-study.md)
 is reproduced with two programs. Each one also takes `--csv out.csv`:
 
 ```bash

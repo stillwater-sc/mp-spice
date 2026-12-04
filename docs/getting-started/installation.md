@@ -1,7 +1,4 @@
----
-title: Installation
-description: How to build mp-spice and its MTL5 and Universal dependencies
----
+# Installation
 
 mp-spice is a header-only C++20 library. Its two dependencies,
 [MTL5](https://github.com/stillwater-sc/mtl5) (linear algebra) and

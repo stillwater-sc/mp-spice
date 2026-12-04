@@ -43,6 +43,41 @@ cmake -B build -DMPSPICE_MIXED_PRECISION_KLU=ON
   (git-ignored; never commit matrices).
 - `docs/roadmap.md` — milestones and known integration work.
 
+## Documentation Site Architecture
+
+The docs site (`docs-site/`) is an Astro/Starlight site deployed to GitHub Pages
+at https://stillwater-sc.github.io/mp-spice/ by `.github/workflows/docs.yml`.
+
+**CRITICAL RULE: `docs-site/src/content/docs/` is 100% GENERATED — NEVER write or edit files there.**
+
+All documentation content lives in `docs/`:
+
+- `docs/site/` — Starlight-specific MDX pages (the splash landing page `index.mdx`)
+- `docs/getting-started/` — Installation, quick start
+- `docs/mixed-precision-klu-study.md` — the native-KLU precision study (site: `studies/mixed-precision-klu/`)
+- `docs/roadmap.md` — milestones (site: `roadmap/milestones/`)
+- `docs/img/` — Images, if any (copied to `docs-site/public/img/`)
+
+The build pipeline (`npm run build` in `docs-site/`):
+1. `sync-content.mjs` wipes `src/content/docs/` and `public/img/` (the tracked `public/favicon.svg` stays)
+2. Copies `docs/site/*.mdx` verbatim (already have frontmatter; an `editUrl` is added if missing)
+3. Transforms `docs/**/*.md` → adds YAML frontmatter from the H1 and an `editUrl`, rewrites `.md` links and `../img/` paths
+4. Copies `docs/img/` → `public/img/`
+5. Astro builds the static site from the generated content
+
+To add a new doc page:
+1. Write the `.md` file in `docs/<category>/` (pure markdown, H1 heading, no frontmatter needed)
+2. Add the mapping to `FILE_MAP` in `docs-site/sync-content.mjs`
+3. If it's a new sidebar section (or the Studies/Roadmap groups, which list their pages explicitly), add it to `sidebar` in `docs-site/astro.config.mjs`
+
+Link between pages with relative `.md` paths (e.g. `[roadmap](roadmap.md)`) so the
+links work on GitHub too; the sync rewrites them to site URLs.
+
+```bash
+# Preview locally
+cd docs-site && npm install && npm run dev
+```
+
 ## Conventions
 
 - C++20, header-only. Match the sister repos (mtl5, mixed-precision-dsp) for
