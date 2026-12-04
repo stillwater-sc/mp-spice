@@ -1,0 +1,63 @@
+---
+title: mp-spice — Mixed-Precision SPICE Modernization
+description: SPICE circuit-simulation solvers explored under custom arithmetic, composing MTL5 for linear algebra and Universal for parameterized number systems.
+template: splash
+# Copied verbatim to the site root, so the global editLink would point at docs/index.mdx.
+editUrl: https://github.com/stillwater-sc/mp-spice/edit/main/docs/site/index.mdx
+hero:
+  tagline: >
+    mp-spice composes MTL5 for linear algebra and Universal for parameterized
+    number systems to explore SPICE circuit-simulation solvers under custom
+    arithmetic (half precision, posits, ...).
+  actions:
+    - text: Read the KLU study
+      link: /mp-spice/studies/mixed-precision-klu/
+      icon: right-arrow
+      variant: primary
+    - text: Get Started
+      link: /mp-spice/getting-started/
+      icon: open-book
+    - text: View on GitHub
+      link: https://github.com/stillwater-sc/mp-spice
+      icon: external
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+  <Card title="The integration layer" icon="puzzle">
+    [MTL5](https://stillwater-sc.github.io/mtl5/) deliberately has no dependency
+    on [Universal](https://stillwater-sc.github.io/universal/): it is the general
+    linear-algebra layer. mp-spice is the integration layer where MTL5's
+    algorithms meet Universal's number types.
+  </Card>
+  <Card title="Native KLU across precisions" icon="setting">
+    KLU is the sparse direct solver of choice for circuit-simulation (Modified
+    Nodal Analysis) matrices. mp-spice drives MTL5's native, value-type-generic
+    KLU on real circuit matrices from the SuiteSparse Matrix Collection.
+  </Card>
+  <Card title="Number systems compared" icon="list-format">
+    `double` as the reference, `float`, the IEEE-like half `cfloat<16,5>` and
+    the 16-bit `posit<16,2>`; the study adds `bfloat16` and `posit<32,2>`.
+  </Card>
+  <Card title="Solver strategies" icon="approve-check">
+    A direct low-precision solve, mixed-precision iterative refinement with a
+    double-precision residual, scaled refinement, and the posit quire as an
+    exact fused dot product in the factorization.
+  </Card>
+</CardGrid>
+
+## Documentation
+
+<CardGrid>
+  <LinkCard
+    title="Mixed-precision native-KLU study"
+    description="Precision, iterative refinement and the quire on the Hamm/add32 circuit matrix: for refinement, dynamic range beats mantissa width."
+    href="/mp-spice/studies/mixed-precision-klu/"
+  />
+  <LinkCard
+    title="Roadmap"
+    description="Milestones: native KLU mixed-precision comparison, mixed-precision solver strategies, and a SPICE front-end."
+    href="/mp-spice/roadmap/"
+  />
+</CardGrid>

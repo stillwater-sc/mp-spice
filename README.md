@@ -1,6 +1,7 @@
 # mp-spice
 
 [![CMake](https://github.com/stillwater-sc/mp-spice/actions/workflows/cmake.yml/badge.svg)](https://github.com/stillwater-sc/mp-spice/actions/workflows/cmake.yml)
+[![Documentation](https://github.com/stillwater-sc/mp-spice/actions/workflows/docs.yml/badge.svg)](https://stillwater-sc.github.io/mp-spice/)
 
 **Mixed-precision SPICE modernization.** mp-spice composes two header-only
 libraries — [MTL5](https://github.com/stillwater-sc/mtl5) for linear algebra and
