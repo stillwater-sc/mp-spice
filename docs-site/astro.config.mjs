@@ -21,20 +21,24 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/stillwater-sc/mp-spice' },
       ],
       editLink: {
-        baseUrl: 'https://github.com/stillwater-sc/mp-spice/edit/main/docs-site/',
+        baseUrl: 'https://github.com/stillwater-sc/mp-spice/edit/main/docs/',
       },
       sidebar: [
         {
           label: 'Getting Started',
           autogenerate: { directory: 'getting-started' },
         },
+        // Studies and Roadmap are synced from docs/*.md, whose H1 (the page
+        // title) is longer than the sidebar needs; the labels keep it short.
         {
           label: 'Studies',
-          autogenerate: { directory: 'studies' },
+          items: [
+            { slug: 'studies/mixed-precision-klu', label: 'Mixed-Precision Native-KLU Study' },
+          ],
         },
         {
           label: 'Roadmap',
-          autogenerate: { directory: 'roadmap' },
+          items: [{ slug: 'roadmap/milestones', label: 'Milestones' }],
         },
         {
           label: 'Related',
